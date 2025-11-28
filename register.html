@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Любимые питомцы - Регистрация</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        .registration-section {
+            background: linear-gradient(135deg, #e0afe0 0%, #e4c5ee 100%);
+            min-height: 100vh;
+            padding: 50px 0;
+        }
+        .registration-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        .step {
+            text-align: center;
+            flex: 1;
+        }
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+        .step.active .step-number {
+            background: #e0afe0;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-heart-fill me-2"></i>Любимые питомцы
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="search.html">Поиск животных</a></li>
+                    <li class="nav-item"><a class="nav-link" href="looking-for-home.html">Ищут хозяев</a></li>
+                    <li class="nav-item"><a class="nav-link" href="add-pet.html">Добавить объявление</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a class="btn btn-outline-light me-2" href="login.html">Войти</a>
+                    <a class="btn btn-outline-light me-2" href="profile.html">Личный кабинет</a>
+                    <a class="btn btn-primary" href="register.html">Регистрация</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="registration-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card registration-card">
+                        <div class="card-body p-5">
+                            <!-- Заголовок -->
+                            <div class="text-center mb-5">
+                                <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                                     style="width: 80px; height: 80px;">
+                                    <i class="bi bi-person-plus text-white" style="font-size: 2.5rem;"></i>
+                                </div>
+                                <h2 class="card-title">Регистрация аккаунта</h2>
+                                <p class="text-muted">Создайте аккаунт для управления объявлениями о животных</p>
+                            </div>
+
+                            <!-- Индикатор шагов -->
+                            <div class="step-indicator">
+                                <div class="step active">
+                                    <div class="step-number">1</div>
+                                    <small>Данные</small>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">2</div>
+                                    <small>Подтверждение</small>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">3</div>
+                                    <small>Готово</small>
+                                </div>
+                            </div>
+
+                            <!-- Форма регистрации -->
+                            <form action="registration-success.html" method="POST">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="register-name" class="form-label">Имя *</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="bi bi-person"></i>
+                                            </span>
+                                            <input type="text" class="form-control" id="register-name" name="name" 
+                                                   placeholder="Введите ваше имя" required>
+                                        </div>
+                                        <div class="form-text">Только кириллические буквы, пробелы и дефисы</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="register-phone" class="form-label">Телефон *</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="bi bi-telephone"></i>
+                                            </span>
+                                            <input type="tel" class="form-control" id="register-phone" name="phone" 
+                                                   placeholder="+7 (900) 123-45-67" required>
+                                        </div>
+                                        <div class="form-text">Только цифры и знак +</div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="register-email" class="form-label">Email *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="bi bi-envelope"></i>
+                                        </span>
+                                        <input type="email" class="form-control" id="register-email" name="email" 
+                                               placeholder="your@email.com" required>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="register-password" class="form-label">Пароль *</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="bi bi-lock"></i>
+                                            </span>
+                                            <input type="password" class="form-control" id="register-password" name="password" 
+                                                   placeholder="Не менее 7 символов" required>
+                                        </div>
+                                        <div class="form-text">Минимум 7 символов, 1 цифра, 1 заглавная и 1 строчная буква</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="register-password-confirmation" class="form-label">Подтверждение пароля *</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">
+                                                <i class="bi bi-lock-fill"></i>
+                                            </span>
+                                            <input type="password" class="form-control" id="register-password-confirmation" 
+                                                   name="password_confirmation" placeholder="Повторите пароль" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="register-confirm" name="confirm" required>
+                                        <label class="form-check-label" for="register-confirm">
+                                            Я согласен(а) с 
+                                            <a href="#" class="text-decoration-none">правилами использования сервиса</a> 
+                                            и 
+                                            <a href="#" class="text-decoration-none">политикой конфиденциальности</a> *
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid mb-4">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="bi bi-person-check me-2"></i>Зарегистрироваться
+                                    </button>
+                                </div>
+
+                                <!-- Дополнительная информация -->
+                                <div class="alert alert-info">
+                                    <h6><i class="bi bi-info-circle me-2"></i>После регистрации:</h6>
+                                    <ul class="mb-0">
+                                        <li>Вы сможете добавлять объявления о найденных животных</li>
+                                        <li>Получать уведомления о похожих объявлениях</li>
+                                        <li>Сохранять понравившиеся объявления в избранное</li>
+                                        <li>Общаться с другими пользователями</li>
+                                    </ul>
+                                </div>
+
+                                <div class="text-center">
+                                    <p class="mb-0">Уже есть аккаунт? 
+                                        <a href="login.html" class="text-decoration-none fw-bold">Войдите</a>
+                                    </p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 Любимые питомцы</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white-50 me-3">Политика конфиденциальности</a>
+                    <a href="#" class="text-white-50">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

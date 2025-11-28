@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация успешна - Любимые питомцы</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        .success-section {
+            background: linear-gradient(135deg, #e0afe0 0%, #e4c5ee 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .success-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <section class="success-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card success-card">
+                        <div class="card-body p-5 text-center">
+                            <!-- Иконка успеха -->
+                            <div class="bg-success rounded-circle d-inline-flex align-items-center justify-content-center mb-4" 
+                                 style="width: 100px; height: 100px;">
+                                <i class="bi bi-check-lg text-white" style="font-size: 3rem;"></i>
+                            </div>
+
+                            <h2 class="card-title mb-3">Регистрация успешно завершена!</h2>
+                            <p class="text-muted mb-4">Ваш аккаунт был создан. Теперь вы можете пользоваться всеми возможностями сервиса.</p>
+
+                            <!-- Информация о пользователе -->
+                            <div class="alert alert-success mb-4 text-start">
+                                <h6><i class="bi bi-person me-2"></i>Данные вашего аккаунта:</h6>
+                                <p class="mb-1"><strong>Имя:</strong> Анна Петрова</p>
+                                <p class="mb-1"><strong>Email:</strong> anna@example.com</p>
+                                <p class="mb-0"><strong>Телефон:</strong> +7 (911) 123-45-67</p>
+                            </div>
+
+                            <!-- Дальнейшие действия -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <div class="card border-0 bg-light">
+                                        <div class="card-body">
+                                            <i class="bi bi-megaphone display-6 text-primary mb-3"></i>
+                                            <h5>Добавить объявление</h5>
+                                            <p class="small text-muted">Разместите информацию о найденном животном</p>
+                                            <a href="add-pet.html" class="btn btn-primary btn-sm">Создать</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card border-0 bg-light">
+                                        <div class="card-body">
+                                            <i class="bi bi-search display-6 text-primary mb-3"></i>
+                                            <h5>Найти животное</h5>
+                                            <p class="small text-muted">Поиск потерянных питомцев</p>
+                                            <a href="search.html" class="btn btn-outline-primary btn-sm">Искать</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Кнопки действий -->
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                                <a href="profile.html" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-person-circle me-2"></i>Перейти в личный кабинет
+                                </a>
+                                <a href="index.html" class="btn btn-outline-primary btn-lg">
+                                    <i class="bi bi-house me-2"></i>На главную
+                                </a>
+                            </div>
+
+                            <!-- Дополнительная информация -->
+                            <div class="mt-4">
+                                <p class="text-muted small">
+                                    На ваш email отправлено письмо с подтверждением регистрации. 
+                                    Если письмо не пришло, проверьте папку "Спам".
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

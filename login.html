@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Любимые питомцы - Вход</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-heart-fill me-2"></i>Любимые питомцы
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="search.html">Поиск животных</a></li>
+                    <li class="nav-item"><a class="nav-link" href="looking-for-home.html">Ищут хозяев</a></li>
+                    <li class="nav-item"><a class="nav-link" href="add-pet.html">Добавить объявление</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a class="btn btn-outline-light me-2" href="login.html">Войти</a>
+                    <a class="btn btn-primary me-2" href="register.html">Регистрация</a>
+                    <a class="btn btn-outline-light" href="profil.html">Личный кабинет</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card shadow">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-4">
+                                <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                                     style="width: 80px; height: 80px;">
+                                    <i class="bi bi-person-fill text-white" style="font-size: 2rem;"></i>
+                                </div>
+                                <h2 class="card-title">Вход в личный кабинет</h2>
+                            </div>
+
+                            <div class="alert alert-info">
+                                <h6 class="alert-heading"><i class="bi bi-info-circle me-2"></i>Тестовые данные:</h6>
+                                <p class="mb-1"><strong>Телефон:</strong> 89111234567</p>
+                                <p class="mb-0"><strong>Пароль:</strong> Password123</p>
+                            </div>
+
+                            <form action="profile.html" method="POST">
+                                <div class="mb-4">
+                                    <label for="login-phone" class="form-label">Телефон или Email</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+                                        <input type="text" class="form-control" id="login-phone" name="login" 
+                                               placeholder="Введите телефон или email" required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="login-password" class="form-label">Пароль</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                        <input type="password" class="form-control" id="login-password" name="password" 
+                                               placeholder="Введите пароль" required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4 form-check">
+                                    <input type="checkbox" class="form-check-input" id="remember-me" name="remember">
+                                    <label class="form-check-label" for="remember-me">Запомнить меня</label>
+                                </div>
+
+                                <div class="d-grid mb-4">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="bi bi-box-arrow-in-right me-2"></i>Войти
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div class="text-center">
+                                <p>Нет аккаунта? <a href="register.html">Зарегистрируйтесь</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 Любимые питомцы</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white-50 me-3">Политика конфиденциальности</a>
+                    <a href="#" class="text-white-50">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

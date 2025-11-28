@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GET PET BACK - Главная</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #e0afe0 0%, #e4c5ee 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #e7c9e5;
+        }
+        .pet-card {
+            transition: transform 0.3s;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .pet-card:hover {
+            transform: translateY(-5px);
+        }
+        .carousel-item img {
+            height: 400px;
+            object-fit: cover;
+        }
+        .min-h-400 {
+            min-height: 400px;
+        }
+        .btn-find-pet {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 2px solid white;
+            color: white;
+        }
+        .btn-find-pet:hover {
+            background-color: white;
+            color: #f0c0e5;
+            border-color: white;
+        }
+        /* Стили для черных кнопок управления слайдером */
+.carousel-control-prev,
+.carousel-control-next {
+    background-color: rgba(0, 0, 0, 0.7);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.8;
+}
+
+.carousel-control-prev {
+    left: 15px;
+}
+
+.carousel-control-next {
+    right: 15px;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+    opacity: 1;
+}
+
+/* Стили для черных индикаторов */
+.carousel-indicators button {
+    background-color: #000;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 0 5px;
+    border: 2px solid #000;
+}
+
+.carousel-indicators button.active {
+    background-color: #fff;
+    border-color: #000;
+}
+/* Стили для поиска */
+.search-container {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+        .search-suggestion-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .search-suggestion-item:hover {
+            background-color: #f8f9fa;
+        }
+        .search-suggestion-item:last-child {
+            border-bottom: none;
+        }
+        .search-loading {
+            padding: 10px 15px;
+            text-align: center;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-heart-fill me-2"></i>Любимые питомцы
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="search.html">Поиск животных</a></li>
+                    <li class="nav-item"><a class="nav-link" href="looking-for-home.html">Ищут хозяев</a></li>
+                    <li class="nav-item"><a class="nav-link" href="add-pet.html">Добавить объявление</a></li>
+                </ul>
+                <div class="d-flex">
+                    <a class="btn btn-outline-light me-2" href="login.html">Войти</a>
+                    <a class="btn btn-primary  me-2" href="register.html">Регистрация</a>
+                    <a class="btn btn-outline-light" href="profil.html">Личный кабинет</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Помогаем питомцам вернуться домой</h1>
+                    <p class="lead mb-4">Сервис для поиска потерянных домашних животных</p>
+                    <!-- Быстрый поиск -->
+                    <div class="search-container">
+                        <div class="input-group input-group-lg">
+                            <input type="text" 
+                                   class="form-control" 
+                                   id="quickSearch" 
+                                   placeholder="Начните вводить описание животного..."
+                                   aria-label="Поиск животных">
+                            <button class="btn btn-primary" type="button" id="searchButton">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                        <div class="search-suggestions" id="searchSuggestions"></div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a class="btn btn-light btn-lg px-4" href="add-pet.html">
+                            <i class="bi bi-plus-circle me-2"></i>Добавить объявление
+                        </a>
+                        <a class="btn btn-find-pet btn-lg px-4" href="search.html">
+                            <i class="bi bi-search me-2"></i>Найти животное
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="image/foto5.jfif" 
+                         class="img-fluid rounded shadow" alt="Счастливые питомцы">
+                </div>
+            </div>
+        </div>
+   
+
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Питомцы, которые нашли дом</h2>
+            <div id="success-stories-slider" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#success-stories-slider" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#success-stories-slider" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#success-stories-slider" data-bs-slide-to="2"></button>
+                </div>
+                <div class="carousel-inner rounded shadow">
+                    <div class="carousel-item active">
+                        <div class="row align-items-center bg-light p-4 min-h-400">
+                            <div class="col-md-6">
+                                <img src="image/foto1.jfif" 
+                                     class="d-block w-100 rounded" alt="Рыжий кот Мурзик">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-4">
+                                    <h3 class="text-primary">Мурзик</h3>
+                                    <p class="lead">Найден в Центральном районе</p>
+                                    <p>"Мурзик пропал две недели назад. Благодаря GET PET BACK мы нашли его всего через 3 дня!"</p>
+                                    <div class="d-flex align-items-center mt-4">
+                                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                            <i class="bi bi-person-fill text-white"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Анна Петрова</strong>
+                                            <p class="mb-0 text-muted">хозяйка Мурзика</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row align-items-center bg-light p-4 min-h-400">
+                            <div class="col-md-6">
+                                <img src="image/foto2.jfif" 
+                                     class="d-block w-100 rounded" alt="Собака Барсик">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-4">
+                                    <h3 class="text-primary">Барсик</h3>
+                                    <p class="lead">Найден в Приморском районе</p>
+                                    <p>"Барсик выпрыгнул из окна машины. Спасибо сервису GET PET BACK - нашелся через неделю!"</p>
+                                    <div class="d-flex align-items-center mt-4">
+                                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                            <i class="bi bi-person-fill text-white"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Дмитрий Соколов</strong>
+                                            <p class="mb-0 text-muted">хозяин Барсика</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row align-items-center bg-light p-4 min-h-400">
+                            <div class="col-md-6">
+                                <img src="image/foto3.jfif" 
+                                     class="d-block w-100 rounded" alt="Котенок Пушистик">
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-4">
+                                    <h3 class="text-primary">Пушистик</h3>
+                                    <p class="lead">Найден в Василеостровском районе</p>
+                                    <p>"Нашла этого малыша промокшим под дождем. Разместила объявление, и через 2 дня нашлись его хозяева!"</p>
+                                    <div class="d-flex align-items-center mt-4">
+                                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                            <i class="bi bi-person-fill text-white"></i>
+                                        </div>
+                                        <div>
+                                            <strong>Мария Иванова</strong>
+                                            <p class="mb-0 text-muted">нашедшая Пушистика</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#success-stories-slider" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#success-stories-slider" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Недавно найденные животные</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card pet-card h-100">
+                        <img src="image/foto6.jfif" 
+                             class="card-img-top" alt="Кот" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Черныш</h5>
+                            <p class="card-text">Найден в Центральном районе. Молодой кот, очень ласковый.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">2 дня назад</small>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card pet-card h-100">
+                        <img src="image/foto7.jfif" 
+                             class="card-img-top" alt="Собака" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Джек</h5>
+                            <p class="card-text">Найден в Приморском районе. Активный пес, знает команды.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">1 день назад</small>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card pet-card h-100">
+                        <img src="image/foto8.jfif" 
+                             class="card-img-top" alt="Котенок" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title">Снежок</h5>
+                            <p class="card-text">Найден в Василеостровском районе. Маленький белый котенок.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">3 дня назад</small>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a class="btn btn-primary btn-lg" href="search.html">Смотреть всех животных</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5><i class="bi bi-heart-fill me-2"></i>Любимые питомцы</h5>
+                    <p>Сервис для поиска потерянных домашних животных.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Навигация</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white-50 text-decoration-none">Главная</a></li>
+                        <li class="mb-2"><a href="search.html" class="text-white-50 text-decoration-none">Поиск животных</a></li>
+                        <li class="mb-2"><a href="looking-for-home.html" class="text-white-50 text-decoration-none">Ищут хозяев</a></li>
+                        <li class="mb-2"><a href="add-pet.html" class="text-white-50 text-decoration-none">Добавить объявление</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Контакты</h5>
+                    <p><i class="bi bi-telephone me-2"></i>+7 (911) 123-45-67</p>
+                    <p><i class="bi bi-envelope me-2"></i>info@getpetback.ru</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 Любимые питомцы</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white-50 me-3">Политика конфиденциальности</a>
+                    <a href="#" class="text-white-50">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
